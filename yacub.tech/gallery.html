@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - My Favorite Games</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .morph-on-hover:hover {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            transform: rotate(-2deg) scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <h1>Gallery of My Favorite Games</h1>
+        <nav aria-label="Primary navigation">
+            <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+            <div class="nav-menu" id="primary-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="store-locator.html">Store Locator</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <main id="main" class="fade-in">
+        <section>
+            <h2 class="wave-text">
+                <span>I</span>
+                <span>m</span>
+                <span>a</span>
+                <span>g</span>
+                <span>e</span>
+                <span>&nbsp;</span>
+                <span>G</span>
+                <span>a</span>
+                <span>l</span>
+                <span>l</span>
+                <span>e</span>
+                <span>r</span>
+                <span>y</span>
+            </h2>
+            <div class="gallery">
+                <figure class="slide-in tilt-on-hover">
+                    <img src="assets/images/The Legend of Zelda.jpg" alt="Game 1 placeholder" class="ca__fx-blobJumpMorph shine">
+                    <figcaption class="fade-in-delay fade-delay-1">The Legend of Zelda: Breath of the Wild</figcaption>
+                </figure>
+                <figure class="fade-up tilt-on-hover">
+                    <img src="assets/images/Super Mario Odyssey.avif" alt="Game 2 placeholder" class="morph-on-hover shine">
+                    <figcaption class="fade-in-delay fade-delay-2">Super Mario Odyssey</figcaption>
+                </figure>
+                <figure class="scale-in tilt-on-hover">
+                    <img src="assets/images/God of war.webp" alt="Game 3 placeholder" class="morph-on-hover shine">
+                    <figcaption class="fade-in-delay fade-delay-3">God of War</figcaption>
+                </figure>
+                <figure class="fade-up tilt-on-hover">
+                    <img src="assets/images/Mortal Kombat_Legacy Kollection.webp" alt="Game 4 placeholder" class="morph-on-hover shine">
+                    <figcaption class="fade-in-delay fade-delay-4">Mortal Kombat</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="scale-in">
+            <h2>Downloadable Images</h2>
+            <ul class="stagger-item">
+                <li class="float"><a href="assets/images/The Legend of Zelda.jpg" download rel="noopener" class="shine">Download Zelda Wallpaper</a></li>
+                <li class="float"><a href="assets/images/Super Mario Odyssey.avif" download rel="noopener" class="shine">Download Mario Artwork</a></li>
+                <li class="float"><a href="assets/images/God of war.webp" download rel="noopener" class="shine">Download God of War Concept Art</a></li>
+                <li class="float"><a href="assets/images/Mortal Kombat_Legacy Kollection.webp" download rel="noopener" class="shine">Download Mortal Kombat Poster</a></li>
+            </ul>
+            
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My Favorite Games. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/animations.js"></script>
+</body>
+</html>

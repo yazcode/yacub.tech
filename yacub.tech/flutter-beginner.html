@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flutter — Beginner</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <h1>Simple Flutter App — Beginner Guide</h1>
+    <nav aria-label="Primary navigation">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+        <div class="nav-menu" id="primary-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section>
+      <h2>Overview</h2>
+      <p>This is a beginner-friendly walkthrough for a minimal Flutter app that displays a list and navigates to a detail screen.</p>
+    </section>
+
+    <section>
+      <h2>Prerequisites</h2>
+      <ul>
+        <li>Install Flutter SDK: https://flutter.dev/docs/get-started/install</li>
+        <li>Basic familiarity with Dart</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Quick start code</h2>
+      <p>Save the following as <code>lib/main.dart</code> in a new Flutter project created with <code>flutter create my_app</code>:</p>
+      <pre><code>// Minimal Flutter app
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Simple Flutter App',
+      home: HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  final items = List.generate(10, (i) => 'Item ${i + 1}');
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Simple List')),
+      body: ListView.builder(
+        itemCount: items.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            title: Text(items[index]),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => DetailPage(item: items[index])),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class DetailPage extends StatelessWidget {
+  final String item;
+  DetailPage({required this.item});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(item)),
+      body: Center(child: Text('Details for $item')),
+    );
+  }
+}
+</code></pre>
+    </section>
+
+    <section>
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="https://flutter.dev">Official Flutter site</a></li>
+        <li><a href="https://dart.dev">Dart language</a></li>
+        <li><a href="https://flutter.dev/docs/cookbook">Flutter CookBook</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Screenshot</h2>
+      <img src="assets/images/placeholder.svg" alt="Flutter app placeholder screenshot">
+      <p class="mock-text">Replace this with a real screenshot of your Flutter app once you build it.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Flutter Beginner Guide</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Store Locator</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .store-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        #map-container {
+            height: 500px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        .store-filters {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        .store-search {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .filter-group {
+            margin: 10px 0;
+        }
+        .filter-group label {
+            display: block;
+            margin: 5px 0;
+        }
+        .store-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .store-item {
+            padding: 15px;
+            margin-bottom: 8px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .store-item:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        .store-item h3 {
+            margin: 0 0 8px 0;
+            color: #333;
+        }
+        .store-details {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .store-hours {
+            margin: 8px 0;
+            font-size: 0.85em;
+        }
+        .store-type {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #333;
+            color: white;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+        .game-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        .game-tag {
+            background: #e0e0e0;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+        }
+        @media (max-width: 768px) {
+            .store-container {
+                grid-template-columns: 1fr;
+            }
+            #map-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <h1>Game Store Locator</h1>
+        <nav aria-label="Primary navigation">
+            <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+            <div class="nav-menu" id="primary-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="store-locator.html">Store Locator</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" class="fade-in">
+        <section>
+            <h2>Find a Game Store Near You</h2>
+            <div class="store-container">
+                <div class="sidebar">
+                    <div class="store-filters">
+                        <input type="text" class="store-search" id="store-search" placeholder="Search stores...">
+                        
+                        <div class="filter-group">
+                            <h4>Store Type</h4>
+                            <label>
+                                <input type="checkbox" value="retail" checked> Retail Store
+                            </label>
+                            <label>
+                                <input type="checkbox" value="specialty" checked> Specialty Store
+                            </label>
+                            <label>
+                                <input type="checkbox" value="arcade" checked> Arcade
+                            </label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Game Categories</h4>
+                            <label>
+                                <input type="checkbox" value="action" checked> Action
+                            </label>
+                            <label>
+                                <input type="checkbox" value="rpg" checked> RPG
+                            </label>
+                            <label>
+                                <input type="checkbox" value="sports" checked> Sports
+                            </label>
+                            <label>
+                                <input type="checkbox" value="racing" checked> Racing
+                            </label>
+                            <label>
+                                <input type="checkbox" value="retro" checked> Retro
+                            </label>
+                        </div>
+                    </div>
+                    <div id="store-list" class="store-list"></div>
+                </div>
+                <div id="map-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Game Store Locator</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Store data
+            const stores = [
+                {
+                    name: "Game Stop Stockholm",
+                    lat: 59.3293,
+                    lng: 18.0686,
+                    type: "retail",
+                    address: "Drottninggatan 45, Stockholm",
+                    phone: "+46 70 123 4567",
+                    hours: {
+                        mon_fri: "10:00 - 20:00",
+                        sat: "10:00 - 18:00",
+                        sun: "11:00 - 16:00"
+                    },
+                    games: ["action", "rpg", "sports"],
+                    services: ["trade-in", "repair", "preorder"]
+                },
+                {
+                    name: "Game Zone Gothenburg",
+                    lat: 57.7089,
+                    lng: 11.9746,
+                    type: "specialty",
+                    address: "Kungsgatan 12, Gothenburg",
+                    phone: "+46 70 234 5678",
+                    hours: {
+                        mon_fri: "09:00 - 21:00",
+                        sat: "10:00 - 20:00",
+                        sun: "11:00 - 19:00"
+                    },
+                    games: ["action", "racing", "sports"],
+                    services: ["tournaments", "repair"]
+                },
+                {
+                    name: "Game World Malmö",
+                    lat: 55.6044,
+                    lng: 13.0038,
+                    type: "arcade",
+                    address: "Södergatan 28, Malmö",
+                    phone: "+46 70 345 6789",
+                    hours: {
+                        mon_fri: "12:00 - 22:00",
+                        sat: "11:00 - 23:00",
+                        sun: "12:00 - 20:00"
+                    },
+                    games: ["retro", "arcade", "racing"],
+                    services: ["arcade-machines", "repair", "trade-in"]
+                }
+            ];
+
+            // Initialize map centered on Stockholm
+            const map = L.map('map-container').setView([59.3293, 18.0686], 7);
+            
+            // Add OpenStreetMap tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            const storeList = document.getElementById('store-list');
+            const searchInput = document.getElementById('store-search');
+            const markers = {};
+
+            function createStoreElement(store) {
+                const li = document.createElement('li');
+                li.className = 'store-item';
+                
+                li.innerHTML = `
+                    <h3>${store.name}</h3>
+                    <div class="store-details">
+                        <div>${store.address}</div>
+                        <div>${store.phone}</div>
+                        <div class="store-hours">
+                            Mon-Fri: ${store.hours.mon_fri}<br>
+                            Sat: ${store.hours.sat}<br>
+                            Sun: ${store.hours.sun}
+                        </div>
+                        <span class="store-type">${store.type}</span>
+                        <div class="game-tags">
+                            ${store.games.map(game => `<span class="game-tag">${game}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+
+                li.addEventListener('click', () => {
+                    map.setView([store.lat, store.lng], 15);
+                    markers[store.name].openPopup();
+                });
+
+                return li;
+            }
+
+            function renderStores(filteredStores) {
+                storeList.innerHTML = '';
+                
+                filteredStores.forEach(store => {
+                    const li = createStoreElement(store);
+                    storeList.appendChild(li);
+                });
+            }
+
+            // Initialize markers
+            stores.forEach(store => {
+                const marker = L.marker([store.lat, store.lng])
+                    .bindPopup(`
+                        <strong>${store.name}</strong><br>
+                        ${store.address}<br>
+                        ${store.phone}<br>
+                        <small>${store.hours.mon_fri} (Mon-Fri)</small>
+                    `)
+                    .addTo(map);
+                
+                markers[store.name] = marker;
+            });
+
+            // Initial render
+            renderStores(stores);
+
+            // Search and filter functionality
+            function filterStores() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedTypes = [...document.querySelectorAll('.filter-group:first-of-type input:checked')]
+                    .map(input => input.value);
+                const selectedGames = [...document.querySelectorAll('.filter-group:last-of-type input:checked')]
+                    .map(input => input.value);
+
+                const filteredStores = stores.filter(store => {
+                    const matchesSearch = 
+                        store.name.toLowerCase().includes(searchTerm) ||
+                        store.address.toLowerCase().includes(searchTerm) ||
+                        store.phone.toLowerCase().includes(searchTerm);
+                    const matchesType = selectedTypes.includes(store.type);
+                    const matchesGames = store.games.some(game => selectedGames.includes(game));
+
+                    return matchesSearch && matchesType && matchesGames;
+                });
+
+                renderStores(filteredStores);
+
+                // Update markers visibility
+                stores.forEach(store => {
+                    const marker = markers[store.name];
+                    if (filteredStores.includes(store)) {
+                        marker.addTo(map);
+                    } else {
+                        marker.remove();
+                    }
+                });
+            }
+
+            // Event listeners
+            searchInput.addEventListener('input', filterStores);
+            document.querySelectorAll('.filter-group input').forEach(input => {
+                input.addEventListener('change', filterStores);
+            });
+        });
+    </script>
+</body>
+</html>

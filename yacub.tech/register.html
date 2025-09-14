@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Register</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main" class="fade-in">
+        <h2>Registration Form</h2>
+        <form id="registration-form" enctype="multipart/form-data" novalidate>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="resume">Upload a file (optional):</label>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx,image/*">
+
+            <button type="submit" class="btn pulse">Register</button>
+        </form>
+        <div id="success-message" class="sr-only" aria-live="polite"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 yacub.tech</p>
+    </footer>
+
+    <script src="assets/js/form-handler.js"></script>
+</body>
+</html>
